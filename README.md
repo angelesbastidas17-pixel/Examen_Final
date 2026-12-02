@@ -2,6 +2,52 @@
 
 Este proyecto implementa el juego clásico de Buscaminas en consola utilizando Java bajo el patrón Modelo-Vista-Controlador, con persistencia de partidas en archivo y pruebas unitarias desarrolladas con JUnit 5.
 
+# Instalación
+
+## Requisitos previos
+
+- **Sistema operativo:** Windows 10 / 11.
+- **Java Development Kit (JDK):** versión 8 o superior (recomendado JDK 17 o JDK 21).
+- **Git para Windows:** para clonar el repositorio desde consola.
+- **Eclipse IDE for Java Developers.**
+
+Puedes comprobar que tienes Java y Git instalados abriendo **PowerShell** o **Símbolo del sistema (CMD)** y ejecutando:
+
+```powershell
+java -version
+git --version
+```
+
+---
+
+## Cómo clonar el repositorio
+
+1. Abre **PowerShell** o **Git Bash** en la carpeta donde quieras guardar el proyecto (por ejemplo, `Documentos` o tu `eclipse-workspace`).
+2. Ejecuta el siguiente comando:
+
+```powershell
+git clone https://github.com/angelesbastidas17-pixel/Examen_Final.git
+```
+
+*(También puedes descargarlo sin Git haciendo clic en **Code → Download ZIP** en GitHub y descomprimiendo la carpeta.)*
+
+---
+
+## Cómo abrir y ejecutar el proyecto en Eclipse IDE (Windows)
+
+El repositorio ya incluye los archivos de proyecto de Eclipse (`.project` y `.classpath`), por lo que puedes importarlo directamente:
+
+1. Abre **Eclipse IDE**.
+2. En la barra superior, ve a **File → Import…**.
+3. Despliega la carpeta **General**, selecciona **Existing Projects into Workspace** y haz clic en **Next**.
+4. En **Select root directory**, haz clic en **Browse…** y selecciona la carpeta `Examen_Final` que clonaste.
+5. Verifica que el proyecto `Examen_Final` aparezca marcado en la lista de *Projects* y haz clic en **Finish**.
+6. En el panel **Package Explorer**, abre `Examen_Final → src → vista → Main.java`.
+7. Haz clic derecho sobre `Main.java` y selecciona **Run As → Java Application**.
+
+> **Nota:** si Eclipse muestra un error relacionado con el JRE, haz clic derecho sobre el proyecto `Examen_Final` → **Build Path → Configure Build Path… → Libraries**, selecciona **JRE System Library** → **Edit…** y elige el JDK instalado en tu equipo.
+
+
 ## Arquitectura del sistema
 
 En la capa del modelo se concentra el estado interno del juego y las reglas principales del tablero. La clase Tablero administra la cuadrícula y coordina sus componentes, mientras que Casilla representa cada celda individual indicando si contiene una mina, si ya fue descubierta, si tiene marca o cuántas minas hay a su alrededor. Para mantener las responsabilidades separadas y cumplir con principios de diseño limpio y bajo acoplamiento, la creación y el comportamiento del tablero se apoyan en GeneradorDeTablero, ColocadorDeMinas, CalculadorDeMinasVecinas, GestorDescubrimiento, que se encarga de revelar casillas y realizar el descubrimiento en cascada cuando una celda sin mina tiene cero minas vecinas, y ValidadorDeVictoria, que verifica si todas las casillas seguras ya fueron descubiertas. El acceso al tablero se define mediante las interfaces TableroConsultable y TableroJugable, lo cual permite restringir operaciones según el contexto y facilita las pruebas, mientras que las situaciones de error o estados inválidos se manejan con BuscaminasException, JuegoException y CasillaDescubierta en lugar de depender de códigos de retorno ambiguos.
